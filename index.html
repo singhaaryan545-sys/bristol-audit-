@@ -3,42 +3,91 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bristol Asset Audit</title>
+    <title>Bristol Asset Audit | Dashboard</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
-<body class="bg-gray-100">
-    <nav class="bg-blue-900 text-white p-4 shadow-lg">
-        <h1 class="text-xl font-bold">BRISTOL ASSET AUDIT</h1>
-    </nav>
-    <main class="p-6">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-            <div class="bg-white p-6 rounded-lg shadow border-l-4 border-blue-600">
-                <p class="text-gray-500 text-sm uppercase">Total Assets</p>
-                <h2 class="text-3xl font-bold">1,284</h2>
+<body class="bg-slate-900 text-slate-100 font-sans">
+
+    <nav class="border-b border-slate-800 bg-slate-900/50 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="bg-blue-600 p-2 rounded-lg">
+                    <i class="fas fa-shield-halved text-white text-xl"></i>
+                </div>
+                <h1 class="text-xl font-black tracking-tighter text-white">BRISTOL ASSET <span class="text-blue-500">AUDIT</span></h1>
             </div>
-            <div class="bg-white p-6 rounded-lg shadow border-l-4 border-green-500">
-                <p class="text-gray-500 text-sm uppercase">Audited Today</p>
-                <h2 class="text-3xl font-bold">45</h2>
+            <div class="hidden md:flex gap-6 text-sm font-medium text-slate-400">
+                <a href="#" class="hover:text-white transition">Inventory</a>
+                <a href="#" class="hover:text-white transition">Reports</a>
+                <a href="#" class="hover:text-white transition">Settings</a>
             </div>
         </div>
-        <div class="bg-white rounded-lg shadow overflow-hidden">
-            <table class="w-full text-left">
-                <thead class="bg-gray-50 border-b">
-                    <tr>
-                        <th class="p-4">ID</th>
-                        <th class="p-4">Item</th>
-                        <th class="p-4">Status</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr class="border-b">
-                        <td class="p-4">BAA-001</td>
-                        <td class="p-4">Server Rack A1</td>
-                        <td class="p-4 text-green-600 font-bold">Verified</td>
-                    </tr>
-                </tbody>
-            </table>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+            <div class="bg-slate-800/50 p-6 rounded-2xl border border-slate-700">
+                <p class="text-slate-400 text-xs font-bold uppercase tracking-wider">Total Assets</p>
+                <h3 class="text-3xl font-black mt-1">1,284</h3>
+                <p class="text-green-400 text-xs mt-2"><i class="fas fa-arrow-up"></i> +12% this month</p>
+            </div>
+            <div class="bg-slate-800/50 p-6 rounded-2xl border border-slate-700">
+                <p class="text-slate-400 text-xs font-bold uppercase tracking-wider">Pending Audit</p>
+                <h3 class="text-3xl font-black mt-1 text-orange-400">24</h3>
+                <p class="text-slate-500 text-xs mt-2 italic text-sm">Action required</p>
+            </div>
+            <div class="bg-slate-800/50 p-6 rounded-2xl border border-slate-700">
+                <p class="text-slate-400 text-xs font-bold uppercase tracking-wider">Verified</p>
+                <h3 class="text-3xl font-black mt-1 text-blue-400">98.2%</h3>
+                <p class="text-slate-500 text-xs mt-2 italic text-sm">Compliance Rate</p>
+            </div>
+            <div class="bg-blue-600 p-6 rounded-2xl flex flex-col justify-center items-center text-center cursor-pointer hover:bg-blue-500 transition shadow-lg shadow-blue-900/20">
+                <i class="fas fa-plus-circle text-2xl mb-2"></i>
+                <span class="font-bold uppercase text-xs tracking-widest">Start New Audit</span>
+            </div>
+        </div>
+
+        <div class="bg-slate-800/30 rounded-2xl border border-slate-700 overflow-hidden">
+            <div class="p-6 border-b border-slate-700 flex justify-between items-center">
+                <h2 class="font-bold text-lg">Recent Asset Logs</h2>
+                <button class="text-sm text-blue-400 font-medium">View All</button>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                    <thead class="bg-slate-800/50 text-slate-400 text-[10px] uppercase font-bold tracking-widest">
+                        <tr>
+                            <th class="px-6 py-4">Asset ID</th>
+                            <th class="px-6 py-4">Category</th>
+                            <th class="px-6 py-4">Location</th>
+                            <th class="px-6 py-4 text-right">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-700/50">
+                        <tr class="hover:bg-slate-700/20 transition">
+                            <td class="px-6 py-4 font-mono text-blue-400 font-bold text-sm">BAA-SRV-091</td>
+                            <td class="px-6 py-4 text-sm font-medium">Cloud Server Rack</td>
+                            <td class="px-6 py-4 text-sm text-slate-400">Data Center A</td>
+                            <td class="px-6 py-4 text-right">
+                                <span class="bg-green-500/10 text-green-400 px-3 py-1 rounded-full text-[10px] font-black uppercase">Verified</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-slate-700/20 transition">
+                            <td class="px-6 py-4 font-mono text-blue-400 font-bold text-sm">BAA-LPT-442</td>
+                            <td class="px-6 py-4 text-sm font-medium">Workstation Pro</td>
+                            <td class="px-6 py-4 text-sm text-slate-400">Bristol Office</td>
+                            <td class="px-6 py-4 text-right">
+                                <span class="bg-orange-500/10 text-orange-400 px-3 py-1 rounded-full text-[10px] font-black uppercase">Pending</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
     </main>
+
+    <footer class="mt-20 py-10 border-t border-slate-800 text-center">
+        <p class="text-slate-500 text-xs">© 2026 BRISTOL ASSET AUDIT LIMITED. All Rights Reserved.</p>
+    </footer>
 </body>
 </html>
