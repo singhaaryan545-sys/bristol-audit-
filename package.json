@@ -1,0 +1,27 @@
+{
+  "name": "bristol-audit-",
+  "version": "1.0.0",
+  "description": "Official Audit Dashboard.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/singhaaryan545-sys/bristol-audit-.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/singhaaryan545-sys/bristol-audit-/issues"
+  },
+  "homepage": "https://github.com/singhaaryan545-sys/bristol-audit-#readme",
+  "dependencies": {
+    "express": "^5.2.1",
+    "openai": "^4.10.0",
+    "sqlite3": "^6.0.1"
+  }
+}
